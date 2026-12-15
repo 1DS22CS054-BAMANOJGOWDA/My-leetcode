@@ -1,29 +1,66 @@
-class Solution {
-    public int shipWithinDays(int[] weights, int days) {
-        int left = 0;
-        int right = 0;
 
-        for(int weight:weights){
-            left = Math.max(left,weight);
-            right += weight;
+class Solution {
+
+    public int shipWithinDays(int[] weights, int days) {
+
+        int maxWeight = 0;
+
+        int totalWeight = 0;
+
+        for (int weight : weights) {
+
+            maxWeight = Math.max(maxWeight, weight);
+
+            totalWeight += weight;
         }
-        while(left<right){
+
+        int left = maxWeight;
+
+        int right = totalWeight;
+
+        int answer = totalWeight;
+
+        while (left <= right) {
+
             int mid = left + (right - left) / 2;
-            int day = 1;
-            int currentload = 0;
-            for(int weight:weights){
-                if(weight + currentload > mid){
-                    day++;
-                    currentload = 0;
-                }
-                currentload += weight;
-            }
-            if(day <= days){
-                right = mid;
-            }else{
+
+            int requiredDays = findRequiredDays(weights, mid);
+
+            if (requiredDays <= days) {
+
+                answer = mid;
+
+                right = mid - 1;
+
+            } else {
+
                 left = mid + 1;
             }
         }
-        return left;
+
+        return answer;
+    }
+
+    private int findRequiredDays(int[] weights, int capacity) {
+
+        int requiredDays = 1;
+
+        int currentLoad = 0;
+
+        for (int weight : weights) {
+
+            if (currentLoad + weight > capacity) {
+
+                requiredDays++;
+
+                currentLoad = weight;
+
+            } else {
+
+                currentLoad += weight;
+            }
+        }
+
+        return requiredDays;
     }
 }
