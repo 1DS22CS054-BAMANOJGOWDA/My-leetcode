@@ -1,19 +1,32 @@
+// class NumArray {
+//     int[] arr;
+//     public NumArray(int[] nums) {
+//         arr = new int[nums.length];
+//         for(int i=0;i<nums.length;i++){
+//             arr[i] = nums[i];
+//         }
+//     }
+    
+//     public int sumRange(int left, int right) {
+//         int sum=0;
+//         while(left<=right){
+//             sum += arr[left];
+//             left++;
+//         }
+//         return sum;
+//     }
+// }
 class NumArray {
-    int[] arr;
+    private int[] prefix;
     public NumArray(int[] nums) {
-        arr = new int[nums.length];
+        prefix = new int[nums.length+1];
         for(int i=0;i<nums.length;i++){
-            arr[i] = nums[i];
-        }
+            prefix[i+1] = prefix[i] + nums[i];
+        }   
     }
     
     public int sumRange(int left, int right) {
-        int sum=0;
-        while(left<=right){
-            sum += arr[left];
-            left++;
-        }
-        return sum;
+        return prefix[right+1] - prefix[left];
     }
 }
 
