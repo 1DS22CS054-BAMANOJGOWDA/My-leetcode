@@ -23,6 +23,6 @@ class Solution {
         int maxright = maxDepth(root.right);
 
         
-        return Math.max(maxleft,maxright)+1;
+        return 1 + Math.max(maxleft,maxright);
     }
 }
